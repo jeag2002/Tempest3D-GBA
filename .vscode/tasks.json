@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build GBA",
+      "type": "shell",
+      "command": "C:/GBA/devkitPro/msys2/usr/bin/bash.exe",
+      "args": [
+        "-lc",
+        "export DEVKITPRO=/opt/devkitpro; export DEVKITARM=/opt/devkitpro/devkitARM; cd /c/GBA/gba_test_2 && make"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Clean GBA",
+      "type": "shell",
+      "command": "C:/GBA/devkitPro/msys2/usr/bin/bash.exe",
+      "args": ["-lc", "cd /c/GBA/gba_test_2 && make clean"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run GBA",
+      "type": "shell",
+      "dependsOn": "Build GBA",
+      "command": "C:/GBA/mGBA-0.10.5-win64/mGBA.exe",
+      "args": ["C:/GBA/gba_test_2/test.gba"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run GBA (GDB Server)",
+      "type": "shell",
+      "dependsOn": "Build GBA",
+      "command": "C:/GBA/mGBA-0.10.5-win64/mGBA.exe",
+      "args": ["-g", "C:/GBA/gba_test_2/test.gba"],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "."
+        }
+      }
+    },
+    {
+      "type": "cmake",
+      "label": "CMake: clean rebuild",
+      "command": "cleanRebuild",
+      "targets": ["[N/A - Select Kit]"],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "CMake template clean rebuild task"
+    }
+  ]
+}

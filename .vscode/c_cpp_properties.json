@@ -1,0 +1,21 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "GBA",
+      "compilerPath": "C:/GBA/devkitPro/devkitARM/bin/arm-none-eabi-gcc.exe",
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "c11",
+      "cppStandard": "c++17",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "C:/GBA/devkitPro/libtonc/include",
+        "C:/GBA/devkitPro/devkitARM/arm-none-eabi/include",
+        "C:/GBA/devkitPro/devkitARM/lib/gcc/arm-none-eabi/**"
+      ],
+      "defines": [
+        "__GBA__"
+      ]
+    }
+  ]
+}
